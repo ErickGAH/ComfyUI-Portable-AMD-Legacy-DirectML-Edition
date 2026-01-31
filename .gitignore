@@ -1,0 +1,40 @@
+# --- Entorno de Python Embebido ---
+# El usuario debe descargar esto aparte o usar el que viene en el release
+python_embeded/
+venv/
+.env
+
+# --- Archivos de Generación ---
+ComfyUI/output/
+ComfyUI/temp/
+ComfyUI/input/*
+!ComfyUI/input/.gitkeep
+
+# --- Modelos Pesados (El usuario pone los suyos) ---
+# Ignoramos todos los checkpoints, loras, etc.
+ComfyUI/models/checkpoints/*.safetensors
+ComfyUI/models/checkpoints/*.ckpt
+ComfyUI/models/loras/*.safetensors
+ComfyUI/models/vae/*.safetensors
+ComfyUI/models/controlnet/*.safetensors
+ComfyUI/models/upscale_models/*
+ComfyUI/models/clip/*.safetensors
+ComfyUI/models/unet/*.safetensors
+
+# --- Configuración de Usuario Local ---
+# No queremos subir tu historial personal o configuración de rutas
+ComfyUI/user/
+ComfyUI/pysssss.json
+ComfyUI/extra_model_paths.yaml
+*.log
+__pycache__/
+.DS_Store
+
+# --- EXCEPCIONES IMPORTANTES ---
+# Forzamos a git a SÍ incluir tus scripts personalizados
+!run_amd_safe.bat
+!run_cpu_safe.bat
+!check_setup.py
+!update/
+!update/update_safe.py
+!update/run_safe_update.bat
